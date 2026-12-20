@@ -1,0 +1,22 @@
+# YOLO dataset configuration for E-WasteGuard AI
+# path is relative to the location this file is resolved from at train time
+# (training/train.py resolves it to an absolute path regardless of CWD).
+path: .
+
+train: images/train
+val: images/val
+test: images/test
+
+nc: 10
+
+names:
+  0: battery
+  1: pcb
+  2: copper_wire
+  3: ram
+  4: hard_disk
+  5: connector
+  6: capacitor
+  7: ic
+  8: speaker
+  9: display

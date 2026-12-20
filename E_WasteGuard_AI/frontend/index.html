@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>E-WasteGuard AI</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">♻️</span>
+      <div>
+        <h1>E-WasteGuard AI</h1>
+        <p class="tagline">AI-based e-waste identification, safety &amp; recovery assistant</p>
+      </div>
+    </div>
+    <div id="modelBadge" class="badge badge-unknown">Checking model…</div>
+  </header>
+
+  <main>
+    <section class="dashboard" id="dashboard">
+      <div class="stat-card">
+        <span class="stat-value" id="statTotalScans">–</span>
+        <span class="stat-label">Total Scans</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statComponents">–</span>
+        <span class="stat-label">Components Detected</span>
+      </div>
+      <div class="stat-card hazardous">
+        <span class="stat-value" id="statHazardous">–</span>
+        <span class="stat-label">Hazardous</span>
+      </div>
+      <div class="stat-card reusable">
+        <span class="stat-value" id="statReusable">–</span>
+        <span class="stat-label">Reusable</span>
+      </div>
+      <div class="stat-card recyclable">
+        <span class="stat-value" id="statRecyclable">–</span>
+        <span class="stat-label">Recyclable</span>
+      </div>
+    </section>
+
+    <section class="panel upload-panel">
+      <h2>Analyze an Image</h2>
+      <div id="dropzone" class="dropzone">
+        <p>Drag &amp; drop an image here, or</p>
+        <label class="browse-btn">
+          Browse Image
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/bmp" hidden />
+        </label>
+        <p class="hint">JPG, PNG, WEBP, BMP — up to 10MB</p>
+      </div>
+      <div id="previewWrap" class="preview-wrap" hidden>
+        <img id="previewImg" alt="Preview" />
+        <button id="analyzeBtn" class="primary-btn">Analyze Image</button>
+      </div>
+      <div id="statusMsg" class="status-msg" hidden></div>
+    </section>
+
+    <section class="panel results-panel" id="resultsPanel" hidden>
+      <h2>Detection Results</h2>
+      <div id="disclaimer" class="disclaimer"></div>
+      <div id="resultsList" class="results-list"></div>
+    </section>
+
+    <section class="panel history-panel">
+      <h2>Scan History</h2>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Time</th><th>Components</th><th>Risk</th><th>Category</th><th>Value (₹)</th><th>Model</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>E-WasteGuard AI — indicative AI guidance only. Not a substitute for certified e-waste handling procedures.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

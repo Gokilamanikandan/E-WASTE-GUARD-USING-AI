@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Data / models (large binary artifacts — do not commit)
+dataset/images/**/*.jpg
+dataset/images/**/*.jpeg
+dataset/images/**/*.png
+dataset/images/**/*.webp
+dataset/images/**/*.bmp
+!dataset/images/**/.gitkeep
+runs/
+models/*.pt
+!models/README.md
+
+# App runtime data
+uploads/*
+!uploads/.gitkeep
+*.db
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
